@@ -1,0 +1,42 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Editor Compliance Report",
+    "description": "Final check report from the Editor.",
+    "type": "object",
+    "required": [
+        "status",
+        "unmapped_claims_count",
+        "banned_phrases_found",
+        "required_changes"
+    ],
+    "properties": {
+        "status": {
+            "type": "string",
+            "enum": [
+                "PASSED",
+                "FAILED"
+            ]
+        },
+        "unmapped_claims_count": {
+            "type": "integer"
+        },
+        "banned_phrases_found": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "style_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+        },
+        "required_changes": {
+            "type": "array",
+            "description": "List of instructions if FAILED. Empty if PASSED.",
+            "items": {
+                "type": "string"
+            }
+        }
+    }
+}

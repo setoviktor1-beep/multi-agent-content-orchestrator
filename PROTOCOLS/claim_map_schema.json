@@ -1,0 +1,44 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Claim Map Payload",
+    "description": "Mapping of narrative text segments to verified fact IDs.",
+    "type": "object",
+    "required": [
+        "draft_version",
+        "segments"
+    ],
+    "properties": {
+        "draft_version": {
+            "type": "string"
+        },
+        "segments": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "segment_text",
+                    "mapped_fact_ids",
+                    "is_inference"
+                ],
+                "properties": {
+                    "segment_text": {
+                        "type": "string",
+                        "description": "The sentence or specific clause."
+                    },
+                    "mapped_fact_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "pattern": "^F\\d{3}$"
+                        },
+                        "description": "List of Fact IDs from the Research Payload that support this segment."
+                    },
+                    "is_inference": {
+                        "type": "boolean",
+                        "description": "True if this is an interpretation rather than a direct fact."
+                    }
+                }
+            }
+        }
+    }
+}

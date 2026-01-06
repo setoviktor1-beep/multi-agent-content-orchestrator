@@ -1,0 +1,130 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Research Handoff Payload",
+    "description": "Strict payload format for Researcher -> Writer handoff.",
+    "type": "object",
+    "required": [
+        "mission_id",
+        "facts",
+        "sources",
+        "unknowns",
+        "confidence_score",
+        "signoff"
+    ],
+    "properties": {
+        "mission_id": {
+            "type": "string",
+            "description": "Unique ID for the request"
+        },
+        "facts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "fact_id",
+                    "content",
+                    "source_ref",
+                    "type",
+                    "strength"
+                ],
+                "properties": {
+                    "fact_id": {
+                        "type": "string",
+                        "pattern": "^F\\d{3}$"
+                    },
+                    "content": {
+                        "type": "string",
+                        "description": "Atomic factual claim. ONE fact per item."
+                    },
+                    "source_ref": {
+                        "type": "string",
+                        "description": "ID of the source e.g. S1, S2"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "stat",
+                            "quote",
+                            "event",
+                            "technical_detail",
+                            "context"
+                        ]
+                    },
+                    "strength": {
+                        "type": "string",
+                        "enum": [
+                            "high",
+                            "medium",
+                            "low"
+                        ]
+                    },
+                    "context_notes": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "sources": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "source_id",
+                    "url",
+                    "title",
+                    "credibility"
+                ],
+                "properties": {
+                    "source_id": {
+                        "type": "string",
+                        "pattern": "^S\\d+$"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "credibility": {
+                        "type": "string",
+                        "enum": [
+                            "verified",
+                            "official",
+                            "news",
+                            "blog",
+                            "unknown"
+                        ]
+                    }
+                }
+            }
+        },
+        "unknowns": {
+            "type": "array",
+            "description": "List of questions that could not be answered.",
+            "items": {
+                "type": "string"
+            }
+        },
+        "contradictions": {
+            "type": "array",
+            "description": "List of conflicting data points found.",
+            "items": {
+                "type": "string"
+            }
+        },
+        "confidence_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "0.0 to 1.0 rating of overall research completeness"
+        },
+        "signoff": {
+            "type": "string",
+            "enum": [
+                "APPROVED",
+                "NOT APPROVED"
+            ],
+            "description": "Explicit signoff to proceed to writing."
+        }
+    }
+}
